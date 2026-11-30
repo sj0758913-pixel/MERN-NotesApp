@@ -19,7 +19,7 @@ const Notes = () => {
     // for loading page
     const [loading, setLoading] = useState(true);
     const [loadingbtn, setLoadingbtn] = useState('');
-     const [Logoutloadingbtn, setLogoutLoadingbtn] = useState('');
+    const [Logoutloadingbtn, setLogoutLoadingbtn] = useState('');
     const [Clicked, setClicked] = useState(false);
 
 
@@ -105,7 +105,7 @@ const Notes = () => {
                 setlogOutbtn('Log out');
                 setLogoutLoadingbtn(false)
                 navigate("/Home")
-                
+
             })
             .catch(err => {
                 console.log(err);
@@ -124,14 +124,14 @@ const Notes = () => {
     return (
         <>
 
-        
+
             <div className='Note-page'>
 
                 <div className="head">
                     <h2>👋 {username}</h2>
                     <button onClick={Logout}>{Logoutloadingbtn ?
-                            <div className='spinnerbtn'></div>
-                            : logOutbtn}</button>
+                        <div className='spinnerbtn'></div>
+                        : logOutbtn}</button>
                 </div>
                 <div>
                     <input className="Title"
@@ -143,17 +143,23 @@ const Notes = () => {
                         value={note}
                         onChange={handleNote}
                         placeholder="Create your Note here..."></textarea>
-                    <button
-                        className={Clicked ? 'clickedAddbtn' : 'Add-btn'}
-                        onClick={() => {
 
-                            handleSubmit()
-                            setClicked(true)
-                        }}>
+                    
+                         <button
+                            className={Clicked ? 'clickedAddbtn' : 'Add-btn'}
+                            onClick={() => {
 
-                        {loadingbtn ?
-                            <div className='spinnerbtn'></div>
-                            : Addnotebtn}</button>
+                                handleSubmit()
+                                setClicked(true)
+                            }}>
+
+                            {loadingbtn ?
+                                <div className='spinnerbtn'></div>
+                                : Addnotebtn}
+                        </button>
+                       
+                    
+
                 </div>
 
                 <h3>All Notes :</h3>
